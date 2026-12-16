@@ -325,7 +325,16 @@ footer{background:#3b0f18;color:#d9c9a8;border-top:3px solid var(--gold)}
 .abox .later{font-size:13px;margin-top:8px}
 .abox .ax{top:8px;right:10px;width:30px;height:30px;font-size:16px}
 .abox .off b.pc{font:500 44px/1.1 'Jost',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-variant-numeric:lining-nums;letter-spacing:1px;margin:4px 0 2px;color:#f0d58a}
+.stp{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left;font-size:14px;line-height:1.6}.stp b{display:block;color:var(--wine)}.stp.me{border-color:var(--gold);background:#fff}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b1a26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MN Luxury">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="top"><div class="mq"><span>FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; </span><span>FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; FREE DELIVERY ALL OVER BANGLADESH &nbsp;✦&nbsp; MN LUXURY &nbsp;✦&nbsp; CASH ON DELIVERY AVAILABLE &nbsp;✦&nbsp; LONG LASTING SCENTS &nbsp;✦&nbsp; </span></div></div>
@@ -335,7 +344,7 @@ footer{background:#3b0f18;color:#d9c9a8;border-top:3px solid var(--gold)}
 </header>
 <div class="sub"><div class="subin">
 <div class="hsr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" placeholder="Search perfume, notes..." onfocus="openS()" oninput="sr();openS()"></div>
-<div class="pills"><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#shop">Shop</a><a href="#story">Signature</a><a href="#how">How to Order</a><a href="#contact">Contact</a><a href="#" onclick="showAnn();return false">🎁 Offer</a></div>
+<div class="pills"><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a><a href="#shop">Shop</a><a href="#story">Signature</a><a href="#how">How to Order</a><a href="#contact">Contact</a><a href="#" onclick="showAnn();return false">🎁 Offer</a><a href="#" onclick="installApp();return false">📲 Install App</a></div>
 </div>
 <div class="sres" id="sres"><div class="sctl"><select id="so" onchange="sr()"><option value="">Sort: Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option></select><input id="pmin" type="number" inputmode="numeric" placeholder="Min ৳" oninput="sr()"><input id="pmax" type="number" inputmode="numeric" placeholder="Max ৳" oninput="sr()"><button class="scl" onclick="closeS()" aria-label="Close">✕</button></div><div id="slist"></div></div></div>
 
@@ -407,6 +416,7 @@ footer{background:#3b0f18;color:#d9c9a8;border-top:3px solid var(--gold)}
 <div class="ov pv" id="pvOv" onclick="if(event.target==this)closeP()"><div class="pvbox" id="pvBox"></div></div>
 <div class="cbar" id="cbar" onclick="openCart()"><span id="cbt"></span><b>CHECKOUT →</b></div>
 <div class="ann" id="ann" onclick="if(event.target==this)closeAnn()"></div>
+<div class="ann" id="insOv" onclick="if(event.target==this)hideOv()"></div>
 <div class="toast" id="toast">Added to cart ✓</div>
 
 <div class="ov" id="cartOv"><div class="panel">
@@ -433,7 +443,7 @@ footer{background:#3b0f18;color:#d9c9a8;border-top:3px solid var(--gold)}
 <script>
 /* ---- Back button / swipe-back: closes the open page (product, cart, search, offer) instead of leaving the app ---- */
 var ovc=null;
-function domSet(n,on){var id={cart:'cartOv',product:'pvOv',ann:'ann',search:'sres'}[n],e=document.getElementById(id);if(e)e.classList[on?'add':'remove']('on')}
+function domSet(n,on){var id={cart:'cartOv',product:'pvOv',ann:'ann',search:'sres',ins:'insOv'}[n],e=document.getElementById(id);if(e)e.classList[on?'add':'remove']('on')}
 function showOv(n){if(ovc===n)return;if(ovc){domSet(ovc,false);try{history.replaceState({mn:n},'')}catch(e){}}else{try{history.pushState({mn:n},'')}catch(e){}}ovc=n;domSet(n,true)}
 function hideOv(){if(ovc){try{history.back()}catch(e){domSet(ovc,false);ovc=null}}}
 window.addEventListener('popstate',function(){if(ovc){domSet(ovc,false);ovc=null}});
@@ -519,10 +529,19 @@ calc();
 }
 function closeAll(){if(ovc==='cart')hideOv()}
 function openCart(){showOv('cart')}
+var dip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e});
+function installApp(){
+if(dip){dip.prompt();dip=null;return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+var a='<div class="stp'+(ios?'':' me')+'"><b>Android (Chrome)</b>Chrome-এর ⋮ মেনু → <u>Install app</u></div>',b='<div class="stp'+(ios?' me':'')+'"><b>iPhone / iPad (Safari)</b>Safari-তে Share বাটন → <u>Add to Home Screen</u></div>';
+document.getElementById('insOv').innerHTML='<div class="abox"><button class="ax" onclick="hideOv()" aria-label="Close">✕</button><img class="lg" src="'+LOGO+'" alt="MN"><h2>MN Luxury অ্যাপ</h2><p class="as">'+(inst?'অ্যাপটি ইতিমধ্যে ইনস্টল করা আছে।':'হোম স্ক্রিনে অ্যাপের মতো রাখুন')+'</p>'+(inst?'':(ios?b+a:a+b))+'<button class="btn go" onclick="hideOv()">ঠিক আছে</button></div>';
+showOv('ins')}
+
 function buy(id){cart[id]=Math.max(1,cart[id]||0);save();render();openCart();setTimeout(function(){document.getElementById('n').scrollIntoView({behavior:'smooth',block:'center'})},250)}
 function calc(){var s=sub(),d=s>=3000?0:+document.getElementById('z').value,ds=firstDisc(s);
 document.getElementById('sub').textContent=money(s);document.getElementById('dl').textContent=d?money(d):'FREE';var r=document.getElementById('dsr');r.style.display=ds?'flex':'none';document.getElementById('dsv').textContent='−'+money(ds);document.getElementById('dsl').textContent='First order discount ('+FIRST_PCT+'%)';document.getElementById('gt').textContent=money(Math.max(0,s+d-ds))}
-function photo(x){var f=FILES[x.id];if(!f)return '';var b=SITE||(/^data:/.test(BOT)?'':location.href);return b?'\nPhoto: '+new URL(f,b).href:''}
+function photo(x){var f=FILES[x.id];if(!f)return '';var b=SITE||((/claude/.test(location.hostname)||!/^https?:$/.test(location.protocol))?'':location.href);return b?'\nPhoto: '+new URL(f,b).href:''}
 function showOk(id,u){document.getElementById('fm').style.display='none';var o=document.getElementById('okv');o.style.display='block';o.innerHTML='<div style="text-align:center;padding:40px 6px"><div style="width:76px;height:76px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--gold);color:var(--gold2);font-size:38px;line-height:72px">✓</div><h2 class="serif">Thank you!</h2><p style="color:var(--mut);line-height:1.7">Your order <b style="color:var(--ink)">'+id+'</b> is ready.<br>WhatsApp will open. Press <b>Send</b> there to confirm your order.</p><a class="btn" style="display:block;margin:22px 0 10px" target="_blank" rel="noopener" href="'+u+'">Open WhatsApp</a><button class="btn o" style="width:100%;margin:0" onclick="doneOrder()">Continue Shopping</button></div>'}
 function doneOrder(){document.getElementById('okv').style.display='none';document.getElementById('fm').style.display='block';closeAll()}
 function placeOrder(){
@@ -545,6 +564,7 @@ sls.forEach(function(_,i){var d=document.createElement('i');d.onclick=function()
 function go(n){cur=(n+sls.length)%sls.length;sls.forEach(function(e,i){e.classList.toggle('on',i==cur)});[].forEach.call(dt.children,function(e,i){e.classList.toggle('on',i==cur)})}
 go(0);setInterval(function(){go(cur+1)},2000);
 shop();render();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
